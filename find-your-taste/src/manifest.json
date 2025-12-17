@@ -1,0 +1,16 @@
+{
+  "name": "Keep Or Skip",
+  "description": "Swipe through products to discover your personalized style and preferences.",
+  "permissions": [],
+  "privacy_policy_url": "https://prizo.io/privacy",
+  "terms_url": "https://prizo.io/terms",
+  "scopes": [
+    "product_list:write",
+    "product_list:read",
+    "profile",
+    "products:recent:read",
+    "products:recommendations:read",
+    "shops:follows:read"
+  ],
+  "handle": "keep-or-skip"
+}
