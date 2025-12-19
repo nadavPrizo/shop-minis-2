@@ -1,6 +1,6 @@
 {
-  "name": "Keep Or Skip",
-  "description": "Swipe through products to discover your personalized style and preferences.",
+  "name": "Trip Kit Builder",
+  "description": "Build your perfect packing checklist for any trip. Answer a few questions and get personalized product recommendations.",
   "permissions": [],
   "privacy_policy_url": "https://prizo.io/privacy",
   "terms_url": "https://prizo.io/terms",
@@ -12,5 +12,5 @@
     "products:recommendations:read",
     "shops:follows:read"
   ],
-  "handle": "keep-or-skip"
+  "handle": "trip-kit-builder"
 }
