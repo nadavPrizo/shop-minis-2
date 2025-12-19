@@ -13,7 +13,7 @@ interface ProgressIndicatorProps {
 
 export function ProgressIndicator({ currentStep, totalSteps }: ProgressIndicatorProps) {
   return (
-    <div className="flex items-center justify-center gap-2 mb-6">
+    <div className="flex items-center justify-center gap-2 mb-3">
       <span className="text-sm font-medium text-gray-600">
         Step {currentStep} of {totalSteps}
       </span>

@@ -4,13 +4,6 @@
   "permissions": [],
   "privacy_policy_url": "https://prizo.io/privacy",
   "terms_url": "https://prizo.io/terms",
-  "scopes": [
-    "product_list:write",
-    "product_list:read",
-    "profile",
-    "products:recent:read",
-    "products:recommendations:read",
-    "shops:follows:read"
-  ],
-  "handle": "trip-kit-builder"
+  "scopes": ["product_list:write"],
+ "handle": "keep-or-skip"
 }

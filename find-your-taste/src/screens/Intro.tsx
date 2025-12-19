@@ -4,6 +4,7 @@
  * Welcome screen with "Build my kit" button
  */
 
+import { Button, Image } from '@shopify/shop-minis-react';
 import iconImage from '../icon-no-bg.svg';
 
 interface IntroProps {
@@ -15,10 +16,11 @@ export function Intro({ onStart }: IntroProps) {
     <div className="flex flex-col items-center justify-center h-full p-6 bg-white">
       {/* Logo/Illustration */}
       <div className="mb-4 flex justify-center">
-        <img 
+        <Image 
           src={iconImage} 
           alt="Trip Kit Builder Logo" 
-          className="w-68 h-68 object-contain"
+          className="w-68 h-68"
+          objectFit="contain"
         />
       </div>
 
@@ -39,12 +41,14 @@ export function Intro({ onStart }: IntroProps) {
       </p>
 
       {/* CTA Button */}
-      <button
+      <Button
         onClick={onStart}
-        className="w-full max-w-xs bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors text-lg"
+        variant="default"
+        size="lg"
+        className="w-full max-w-xs"
       >
         Build my kit
-      </button>
+      </Button>
     </div>
   );
 }

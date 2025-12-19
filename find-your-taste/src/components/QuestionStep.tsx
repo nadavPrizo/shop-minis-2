@@ -5,7 +5,7 @@
  * Uses SDK Button components for mobile-first design
  */
 
-import { Button } from '@shopify/shop-minis-react';
+import { Button, Image, Touchable } from '@shopify/shop-minis-react';
 import { ProgressIndicator } from './ProgressIndicator';
 import cityCard from '../cards/City.png';
 import natureCard from '../cards/Nature.png';
@@ -82,56 +82,62 @@ export function QuestionStep({
     <div className={`flex flex-col h-full ${shouldShowCards ? 'p-4' : 'p-4'}`}>
       {/* Back button */}
       {stepNumber > 1 && (
-        <button
+        <Touchable
           onClick={onBack}
-          className="self-start mb-4 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          <span className="text-base font-medium">Back</span>
-        </button>
+          <div className="self-start mb-2 flex items-center gap-2 text-gray-600 active:text-gray-900 transition-colors">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            <span className="text-base font-medium">Back</span>
+          </div>
+        </Touchable>
       )}
       
       {/* Progress indicator */}
       <ProgressIndicator currentStep={stepNumber} totalSteps={totalSteps} />
 
       {/* Question */}
-      <h2 className={`text-2xl font-bold text-center text-gray-900 ${shouldShowCards ? 'mb-4' : 'mb-8'}`}>
+      <h2 className={`text-2xl font-bold text-center text-gray-900 ${shouldShowCards ? 'mb-3' : 'mb-8'}`}>
         {question}
       </h2>
 
       {/* Options */}
-      <div className={`flex-1 flex flex-col ${shouldShowCards ? 'gap-4 justify-center' : 'gap-4'}`}>
+      <div className={`flex-1 flex flex-col ${shouldShowCards ? 'gap-3 justify-start' : 'gap-4'}`}>
         {options.map((option) => {
           const cardImage = cardMap[option];
           
           if (shouldShowCards && cardImage) {
             // Show card for destination, trip length, or weather question
-            const cardMaxHeight = isTripLengthQuestion ? 'max-h-[160px]' : 'max-h-[120px]';
+            const cardHeight = isTripLengthQuestion ? 'h-[160px]' : 'h-[120px]';
             return (
-              <button
+              <Touchable
                 key={option}
                 onClick={() => onSelect(option)}
-                className={`relative w-full transition-all duration-200 active:scale-95 ${
+              >
+                <div className={`relative w-full transition-all duration-200 ${
                   selectedOption === option 
                     ? 'ring-3 ring-blue-500 ring-offset-1 scale-[1.01] z-10' 
-                    : 'opacity-85 active:opacity-100'
-                }`}
-              >
-                <img 
-                  src={cardImage} 
-                  alt={option}
-                  className={`w-full h-auto ${cardMaxHeight} object-cover rounded-xl shadow-sm`}
-                />
-                {selectedOption === option && (
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center shadow-md z-20">
-                    <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
+                    : 'opacity-85'
+                }`}>
+                  <div className={`w-full ${cardHeight} overflow-hidden rounded-xl shadow-sm`}>
+                    <Image 
+                      src={cardImage} 
+                      alt={option}
+                      className="w-full h-full"
+                      aspectRatio={16/9}
+                      objectFit="cover"
+                    />
                   </div>
-                )}
-              </button>
+                  {selectedOption === option && (
+                    <div className="absolute -top-1 -right-1 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center shadow-md z-20">
+                      <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+              </Touchable>
             );
           }
           

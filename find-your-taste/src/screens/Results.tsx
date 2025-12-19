@@ -112,31 +112,28 @@ export function Results({ answers, onStartOver }: ResultsProps) {
     const parts: string[] = [];
     if (answers.tripLength) parts.push(answers.tripLength);
     if (answers.destinationType) {
-      const destMap: Record<Answers['destinationType'] | null, string> = {
+      const destMap: Record<NonNullable<Answers['destinationType']>, string> = {
         city: 'city',
         nature: 'nature',
         beach: 'beach',
         cold: 'cold destination',
-        null: '',
       };
       parts.push(destMap[answers.destinationType] + ' trip');
     }
     if (answers.climate) {
-      const climateMap: Record<Answers['climate'] | null, string> = {
+      const climateMap: Record<NonNullable<Answers['climate']>, string> = {
         hot: 'Hot',
         mild: 'Mild',
         cold: 'Cold',
         rainy: 'Rainy',
-        null: '',
       };
       parts.push(climateMap[answers.climate]);
     }
     if (answers.travelStyle) {
-      const styleMap: Record<Answers['travelStyle'] | null, string> = {
+      const styleMap: Record<NonNullable<Answers['travelStyle']>, string> = {
         light: 'Travel light',
         balanced: 'Balanced',
         'fully-prepared': 'Bring everything',
-        null: '',
       };
       parts.push(styleMap[answers.travelStyle]);
     }

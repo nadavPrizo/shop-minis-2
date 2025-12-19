@@ -1,4 +1,9 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "//": "⚠️ MANAGED BY SHOP MINIS - DO NOT EDIT",
+  "//info": "This file is maintained by @shopify/shop-minis-cli",
+  "//update": "To update run: npx shop-minis upgrade",
+  "//docs": "Learn more: https://shopify.dev/docs/api/shop-minis/configuration",
   "compilerOptions": {
     "allowJs": true,
     "resolveJsonModule": true,
